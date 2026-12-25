@@ -1,19 +1,19 @@
-# BriefReady
+# UNFOG
 
 **Turn unstructured client messages into evidence-backed project briefs. Surface risks, prioritise clarification questions, and control scope changes before and during delivery.**
 
-BriefReady helps freelancers, developers, and small teams verify what a client explicitly asked for—before quoting, coding, or absorbing mid-project scope creep.
+UNFOG helps freelancers, developers, and small teams verify what a client explicitly asked for—before quoting, coding, or absorbing mid-project scope creep.
 
 - **Live Application:** https://briefready-jmpz.onrender.com/ *(Render Free Tier: first request after inactivity may take `20–60s` to wake)*
-- **GitHub Repository:** https://github.com/bapanapallijoshitha/brief-read
+- **GitHub Repository:** https://github.com/bapanapallijoshitha/UNFOG
 
 ---
 
-## Why BriefReady
+## Why UNFOG
 
 Client requests often arrive as messy emails or chat messages that leave out pages, deadlines, budgets, asset ownership, or revision limits—then introduce informal changes later. Treating guesses or unverified AI summaries as agreed scope causes unpaid rework and timeline disputes.
 
-BriefReady inspects client messages and up to three follow-up replies, separates fact from guesswork, highlights risks, and keeps every post-baseline change behind explicit user approval.
+UNFOG inspects client messages and up to three follow-up replies, separates fact from guesswork, highlights risks, and keeps every post-baseline change behind explicit user approval.
 
 ---
 
@@ -50,7 +50,7 @@ Compares follow-up replies against the locked baseline (or active brief) via `/a
 
 ---
 
-## Try BriefReady in 1 Minute
+## Try UNFOG in 1 Minute
 
 1. Open the app (`https://briefready-jmpz.onrender.com/` or `http://localhost:5173`).
 2. Click a sample button such as **Missing budget** or **Contradictory requirements**.
@@ -94,8 +94,8 @@ FastAPI Backend (backend/app/main.py)
 
 1. **Clone and create a virtual environment:**
    ```bash
-   git clone https://github.com/bapanapallijoshitha/brief-read.git
-   cd brief-read
+   git clone https://github.com/bapanapallijoshitha/UNFOG.git
+   cd UNFOG
    python -m venv backend/.venv
    ```
 
@@ -151,7 +151,7 @@ GitHub Actions CI ([.github/workflows/ci.yml](.github/workflows/ci.yml)) runs `p
 
 ## Deployment on Render
 
-BriefReady deploys as a single Docker Web Service via [Dockerfile](Dockerfile) and [render.yaml](render.yaml):
+UNFOG deploys as a single Docker Web Service via [Dockerfile](Dockerfile) and [render.yaml](render.yaml):
 1. Stage 1 (`node:22-slim`) builds `frontend/dist` (`VITE_API_BASE_URL=""` for same-origin API calls).
 2. Stage 2 (`python:3.12-slim`) installs `backend/requirements.txt`, copies `backend/app` and `frontend/dist` into `/app/backend/static` (`FRONTEND_DIST_DIR=/app/backend/static`), and starts `uvicorn app.main:app --app-dir /app/backend --host 0.0.0.0 --port ${PORT:-8000} --proxy-headers`.
 3. Configure `GROQ_API_KEY`, `GEMINI_API_KEY`, and `ALLOWED_ORIGINS` as Render secret env vars (`sync: false`) and use `/health` for health checks (`15,000`/`10,000` char limits, `65s` frontend timeout, `60 req/min` IP rate limit).
@@ -181,6 +181,6 @@ BriefReady deploys as a single Docker Web Service via [Dockerfile](Dockerfile) a
 
 ## Goal
 
-BriefReady keeps client scoping transparent and evidence-backed: extract what the client actually said, clarify gaps early, and require explicit user approval before any scope change updates the working brief.
+UNFOG keeps client scoping transparent and evidence-backed: extract what the client actually said, clarify gaps early, and require explicit user approval before any scope change updates the working brief.
 
 **Analyse requirements. Clarify expectations. Control scope.**
