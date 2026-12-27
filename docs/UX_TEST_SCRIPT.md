@@ -1,4 +1,4 @@
-# BriefReady Usability Test Script & Heuristic Review
+# UNFOG Usability Test Script & Heuristic Review
 
 ## Test Protocol (5 Tasks, 3–5 Participants)
 

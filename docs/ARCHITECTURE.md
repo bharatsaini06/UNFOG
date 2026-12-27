@@ -1,4 +1,4 @@
-# BriefReady System Architecture
+# UNFOOG System Architecture
 
 ## 1. High-Level Overview
 

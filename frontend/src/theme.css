@@ -1,0 +1,125 @@
+/* UNFOG theme: fog clears, evidence gets highlighted.
+   Loaded after styles.css. Changes looks only, not behaviour or API calls. */
+:root {
+  --surface-page: #e9eef0;
+  --surface-card: #ffffff;
+  --surface-muted: #f0f4f5;
+  --text-primary: #10262e;
+  --text-secondary: #2f464f;
+  --text-muted: #4d626a;
+  --border-subtle: #d3dee1;
+  --border-strong: #9fb3b9;
+  --brand: #0b6370;
+  --brand-hover: #084a54;
+  --brand-contrast: #ffffff;
+  --brand-soft: #e0f0f1;
+  --mark: #ffe66b;
+  --head-bg: #10323b;
+  --r-sm: 4px;
+  --r-md: 8px;
+  --r-lg: 14px;
+  --elev-1: 0 1px 0 rgba(16, 38, 46, 0.08);
+}
+:root[data-theme="dark"] {
+  --surface-page: #0d1b20;
+  --surface-card: #14272e;
+  --surface-muted: #1b323a;
+  --text-primary: #eaf3f4;
+  --text-secondary: #c3d5d9;
+  --text-muted: #9cb3b9;
+  --border-subtle: #29444d;
+  --border-strong: #46656f;
+  --brand: #6fd0d8;
+  --brand-hover: #a1e4e9;
+  --brand-contrast: #062126;
+  --brand-soft: #113a42;
+  --mark: #6b5a00;
+  --head-bg: #08151a;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --surface-page: #0d1b20;
+    --surface-card: #14272e;
+    --surface-muted: #1b323a;
+    --text-primary: #eaf3f4;
+    --text-secondary: #c3d5d9;
+    --text-muted: #9cb3b9;
+    --border-subtle: #29444d;
+    --border-strong: #46656f;
+    --brand: #6fd0d8;
+    --brand-hover: #a1e4e9;
+    --brand-contrast: #062126;
+    --brand-soft: #113a42;
+    --mark: #6b5a00;
+    --head-bg: #08151a;
+  }
+}
+
+body {
+  font-family: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  background: linear-gradient(var(--brand-soft), var(--surface-page) 320px) no-repeat var(--surface-page);
+}
+h1, h2, h3, .outcome-headline {
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  letter-spacing: -0.01em;
+}
+
+/* Header: a solid deep band */
+.top-header { background: var(--head-bg); color: #eaf3f4; border: 0; }
+.top-header .brand-title { color: #ffffff; font-size: var(--fs-22); }
+.top-header .brand-title svg { stroke: #ffe66b; }
+.top-header .ui-btn-ghost,
+.top-header .ui-btn-secondary,
+.top-header .theme-btn { color: #eaf3f4; background: transparent; border-color: #3d626c; }
+.top-header .ui-btn:hover,
+.top-header .theme-btn:hover { background: #1d4a56; }
+.top-header .theme-btn[aria-pressed="true"],
+.top-header .theme-btn[aria-checked="true"] { background: #ffe66b; color: #10262e; }
+
+/* Signature: verified quotes look hand-highlighted */
+.quote-hl {
+  background: linear-gradient(transparent 8%, var(--mark) 8% 92%, transparent 92%);
+  color: inherit;
+  padding: 0 3px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.ui-card { border: 1px solid var(--border-subtle); box-shadow: var(--elev-1); }
+.ui-textarea, .ui-input, .ui-select {
+  background: var(--surface-card);
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--r-md);
+}
+.ui-textarea { line-height: 1.7; padding: var(--sp-4); }
+.ui-textarea:focus, .ui-input:focus, .ui-select:focus {
+  border-color: var(--brand);
+  box-shadow: 0 0 0 4px var(--brand-soft);
+}
+
+.ui-btn { border-radius: var(--r-md); font-weight: 600; transition: background var(--t-fast); }
+.ui-btn-primary { box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.22); }
+.ui-btn:focus-visible, .theme-btn:focus-visible, .ui-tab:focus-visible {
+  outline: 3px solid var(--brand);
+  outline-offset: 2px;
+}
+
+.ui-tablist { gap: var(--sp-1); border-bottom: 2px solid var(--border-subtle); }
+.ui-tab { border-radius: var(--r-md) var(--r-md) 0 0; font-weight: 600; }
+.ui-tab[aria-selected="true"] { background: var(--surface-card); box-shadow: inset 0 3px 0 var(--brand); }
+
+.step-pill { border-radius: 999px; }
+.readiness-bar-track { height: 12px; border-radius: 999px; overflow: hidden; }
+.readiness-bar-fill { border-radius: 999px; transition: width var(--t-base); }
+
+.review-card, .question-card, .project-card { border-radius: var(--r-md); }
+.question-card { border-left: 4px solid var(--brand); }
+.example-card-btn:hover, .project-card:hover { border-color: var(--brand); }
+.message-preview-box { background: var(--surface-muted); border-radius: var(--r-lg); }
+
+@media (max-width: 720px) {
+  .ui-textarea { padding: var(--sp-3); }
+}
+@media print {
+  body { background: #ffffff; }
+}

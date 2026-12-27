@@ -4,8 +4,10 @@
 
 UNFOG helps freelancers, developers, and small teams verify what a client explicitly asked for—before quoting, coding, or absorbing mid-project scope creep.
 
-- **Live Application:** https://briefready-jmpz.onrender.com/ *(Render Free Tier: first request after inactivity may take `20–60s` to wake)*
-- **GitHub Repository:** https://github.com/bapanapallijoshitha/UNFOG
+- **Live Application:** [add your own deployed link] *(Render Free Tier: first request after inactivity may take `20–60s` to wake)*
+- **GitHub Repository:** https://github.com/bharatsaini06/UNFOG
+
+> **Please note:** most of this project existed before the Round 2 window. See [Disclosure](#disclosure) for who built what.
 
 ---
 
@@ -17,7 +19,7 @@ UNFOG inspects client messages and up to three follow-up replies, separates fact
 
 ---
 
-## Three Round 3 Improvements
+## Key Capabilities
 
 ### 1. Smart Requirement Intelligence
 
@@ -52,7 +54,7 @@ Compares follow-up replies against the locked baseline (or active brief) via `/a
 
 ## Try UNFOG in 1 Minute
 
-1. Open the app (`https://briefready-jmpz.onrender.com/` or `http://localhost:5173`).
+1. Open the app (`[add your own deployed link]` or `http://localhost:5173`).
 2. Click a sample button such as **Missing budget** or **Contradictory requirements**.
 3. Inspect **Review** cards (`Confirmed`, `Unclear`, `Missing`, `Assumption`) and click any item to highlight its verified quote.
 4. Check **Risk** (High expanded, Medium/Low collapsed) and copy High-priority questions from **Questions**.
@@ -94,7 +96,7 @@ FastAPI Backend (backend/app/main.py)
 
 1. **Clone and create a virtual environment:**
    ```bash
-   git clone https://github.com/bapanapallijoshitha/UNFOG.git
+   git clone https://github.com/bharatsaini06/UNFOG.git
    cd UNFOG
    python -m venv backend/.venv
    ```
@@ -134,6 +136,8 @@ FastAPI Backend (backend/app/main.py)
 ---
 
 ## Testing & Verification
+
+These results come from the original project's reports. Our team has not re-run them.
 
 Metrics below match the committed verification report in [docs/TEST_RESULTS.md](docs/TEST_RESULTS.md) (implementation revision `f86feda`):
 
@@ -184,3 +188,16 @@ UNFOG deploys as a single Docker Web Service via [Dockerfile](Dockerfile) and [r
 UNFOG keeps client scoping transparent and evidence-backed: extract what the client actually said, clarify gaps early, and require explicit user approval before any scope change updates the working brief.
 
 **Analyse requirements. Clarify expectations. Control scope.**
+
+---
+
+## Team Drishti (HackTheFuture Hackathon)
+
+- Bharat Saini (Lead)
+- Bhavishya Jhalani
+
+## Disclosure
+
+- **Built before Round 2:** the application described above (features, backend, frontend, tests and documentation) existed before the Round 2 window opened on 28 December 2026. Its earlier documentation credits **Bapanapalli Lakshmi Narasimha Joshitha** (Team HackAgnt), with development dated from 7 December 2026. Original repository: https://github.com/bapanapallijoshitha/UNFOG
+- **Added by Team Drishti during Round 2:** [list only the changes you make after 28 December, 10:00 AM IST, with commit links. Write "None" if there are none.]
+- **AI assistance:** Claude was used for documentation and submission material. [Add any other use.]

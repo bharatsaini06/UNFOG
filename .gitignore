@@ -1,31 +1,26 @@
-# Secrets & environment
+# Secrets
 .env
 .env.*
 !.env.example
 
 # Python
-backend/.venv/
+.venv/
+venv/
 __pycache__/
 *.py[cod]
 .pytest_cache/
 
-# Node / Frontend
-frontend/node_modules/
-frontend/dist/
+# Node
+node_modules/
+dist/
 .vite/
 
-# OS / Editor / Build artifacts & logs
+# Build files
+*.tsbuildinfo
+
+# OS files
 .DS_Store
 Thumbs.db
+
+# Logs
 *.log
-tsconfig.tsbuildinfo
-*.docx
-docs/BriefReady_Product_Report.pdf
-
-
-backend/New Text Document.txt
-.env
-.env.*
-!.env.example
-backend/.venv/
-node_modules/
