@@ -256,7 +256,7 @@ def main():
                 json_file = wait_for_file(dl_path, "briefready-projects-*.json")
                 exported_raw = json_file.read_text(encoding="utf-8")
                 exported_data = json.loads(exported_raw)
-                assert exported_data["app"] == "BriefReady"
+                assert exported_data["app"] == "UNFOG"
                 assert exported_data["schema_version"] == 1
                 assert len(exported_data["projects"]) == 2
                 assert "GEMINI_API_KEY" not in exported_raw and "GROQ_API_KEY" not in exported_raw
@@ -300,7 +300,7 @@ def main():
                         "DOM.querySelector",
                         {
                             "nodeId": doc["root"]["nodeId"],
-                            "selector": 'input[aria-label="Import BriefReady projects JSON file"]',
+                            "selector": 'input[aria-label="Import UNFOG projects JSON file"]',
                         },
                     )
                     msg_id += 1

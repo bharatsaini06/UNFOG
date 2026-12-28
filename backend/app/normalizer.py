@@ -54,7 +54,7 @@ def detect_language_notice(text: str) -> LanguageNotice:
             is_english_likely=False,
             confidence="low",
             message=(
-                "Input has almost no alphabetic text. BriefReady supports English requests best; "
+                "Input has almost no alphabetic text. UNFOG supports English requests best; "
                 "please review every label manually."
             ),
         )
@@ -71,7 +71,7 @@ def detect_language_notice(text: str) -> LanguageNotice:
             is_english_likely=False,
             confidence="low",
             message=(
-                "Non-English or mixed-script text detected. BriefReady's rule engine is calibrated "
+                "Non-English or mixed-script text detected. UNFOG's rule engine is calibrated "
                 "for English requests, so results are marked low-confidence — please review and edit."
             ),
         )
@@ -91,7 +91,7 @@ def detect_language_notice(text: str) -> LanguageNotice:
             is_english_likely=False,
             confidence="low",
             message=(
-                "Text may not be in English (or uses unusual phrasing). BriefReady works best on "
+                "Text may not be in English (or uses unusual phrasing). UNFOG works best on "
                 "English requests; verify all labels before sending."
             ),
         )

@@ -263,7 +263,7 @@ function runTest(name, fn) {
 runTest("export_import_round_trip", () => {
   const original = makeSampleProject();
   const bundle = storageMod.buildProjectsExportBundle([original]);
-  assert.equal(bundle.app, "BriefReady");
+  assert.equal(bundle.app, "UNFOG");
   assert.equal(bundle.schema_version, storageMod.EXPORT_SCHEMA_VERSION);
   assert.equal(typeof bundle.exported_at, "string");
 
@@ -296,20 +296,20 @@ runTest("malformed_wrong_version_oversized_rejected", () => {
   assert.equal(wrongApp.ok, false);
 
   const wrongVersion = storageMod.validateAndParseProjectsImport(
-    JSON.stringify({ app: "BriefReady", schema_version: 99, projects: [makeSampleProject()] }),
+    JSON.stringify({ app: "UNFOG", schema_version: 99, projects: [makeSampleProject()] }),
     existing
   );
   assert.equal(wrongVersion.ok, false);
   assert.match(wrongVersion.error, /version/i);
 
   const emptyProjects = storageMod.validateAndParseProjectsImport(
-    JSON.stringify({ app: "BriefReady", schema_version: 1, projects: [] }),
+    JSON.stringify({ app: "UNFOG", schema_version: 1, projects: [] }),
     existing
   );
   assert.equal(emptyProjects.ok, false);
 
   const missingId = storageMod.validateAndParseProjectsImport(
-    JSON.stringify({ app: "BriefReady", schema_version: 1, projects: [{ name: "No ID" }] }),
+    JSON.stringify({ app: "UNFOG", schema_version: 1, projects: [{ name: "No ID" }] }),
     existing
   );
   assert.equal(missingId.ok, false);

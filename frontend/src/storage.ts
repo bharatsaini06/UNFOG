@@ -3,8 +3,8 @@ import type { ProjectWorkspace } from "./types";
 export const EXPORT_SCHEMA_VERSION = 1;
 export const MAX_IMPORT_FILE_BYTES = 5 * 1024 * 1024; // 5 MB safety limit
 
-export interface BriefReadyExportBundle {
-  app: "BriefReady";
+export interface UNFOGExportBundle {
+  app: "UNFOG";
   schema_version: number;
   exported_at: string;
   projects: ProjectWorkspace[];
@@ -134,10 +134,10 @@ function sanitizeExportValue(val: unknown): unknown {
   return val;
 }
 
-export function buildProjectsExportBundle(projects: ProjectWorkspace[]): BriefReadyExportBundle {
+export function buildProjectsExportBundle(projects: ProjectWorkspace[]): UNFOGExportBundle {
   const cleanProjects = projects.map((p) => sanitizeExportValue(p) as ProjectWorkspace);
   return {
-    app: "BriefReady",
+    app: "UNFOG",
     schema_version: EXPORT_SCHEMA_VERSION,
     exported_at: new Date().toISOString(),
     projects: cleanProjects,
@@ -148,7 +148,7 @@ export type ImportDuplicateResolution = "keep_copy" | "skip";
 
 export type ValidatedImportBundle = {
   ok: true;
-  bundle: BriefReadyExportBundle;
+  bundle: UNFOGExportBundle;
   duplicateIds: string[];
   duplicateNames: string[];
 };
@@ -244,12 +244,12 @@ export function validateAndParseProjectsImport(
   }
 
   if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
-    return { ok: false, error: "Import failed: expected a BriefReady JSON backup object." };
+    return { ok: false, error: "Import failed: expected a UNFOG JSON backup object." };
   }
 
   const obj = parsed as Record<string, unknown>;
-  if (obj.app !== "BriefReady") {
-    return { ok: false, error: "Import failed: not a recognized BriefReady export file." };
+  if (obj.app !== "UNFOG") {
+    return { ok: false, error: "Import failed: not a recognized UNFOG export file." };
   }
   if (obj.schema_version !== EXPORT_SCHEMA_VERSION) {
     return {
@@ -294,7 +294,7 @@ export function validateAndParseProjectsImport(
   return {
     ok: true,
     bundle: {
-      app: "BriefReady",
+      app: "UNFOG",
       schema_version: EXPORT_SCHEMA_VERSION,
       exported_at: typeof obj.exported_at === "string" ? obj.exported_at : new Date().toISOString(),
       projects: normalized,

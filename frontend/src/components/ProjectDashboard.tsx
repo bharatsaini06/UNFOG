@@ -77,7 +77,7 @@ export function ProjectDashboard({
               ref={fileInputRef}
               type="file"
               accept=".json,application/json"
-              aria-label="Import BriefReady projects JSON file"
+              aria-label="Import UNFOG projects JSON file"
               style={{ display: "none" }}
               onChange={(e) => {
                 const file = e.target.files?.[0];

@@ -1,1 +1,1 @@
-"""BriefReady backend package."""
+"""UNFOG backend package."""

@@ -187,7 +187,7 @@ def redact_pii_for_llm(text: str) -> str:
     masked = _EMAIL_RE.sub("[email masked]", text)
     return _PHONE_RE.sub("[phone masked]", masked)
 
-_SYSTEM_INSTRUCTION = """You are a strict intake extractor for BriefReady.
+_SYSTEM_INSTRUCTION = """You are a strict intake extractor for UNFOG.
 Your job is to extract ONLY facts, requirements, constraints, dates, responsibilities, and vague terms from the client's message(s).
 
 CRITICAL RULES:

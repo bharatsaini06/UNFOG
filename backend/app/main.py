@@ -48,7 +48,7 @@ _configure_app_logging()
 logger = logging.getLogger(__name__)
 
 app = FastAPI(
-    title="BriefReady API",
+    title="UNFOG API",
     description="Honest client-request intake analyzer with code-verified quotes, conflict detection, and reply-to-update.",
     version="1.0.0",
 )

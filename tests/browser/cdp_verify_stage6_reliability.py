@@ -346,7 +346,7 @@ def main():
                     doc = cdp_call(ws, 113, "DOM.getDocument", {"depth": -1})
                     inp_node = cdp_call(ws, 114, "DOM.querySelector", {
                         "nodeId": doc["root"]["nodeId"],
-                        "selector": 'input[aria-label="Import BriefReady projects JSON file"]',
+                        "selector": 'input[aria-label="Import UNFOG projects JSON file"]',
                     })
                     cdp_call(ws, 115, "DOM.setFileInputFiles", {"nodeId": inp_node["nodeId"], "files": [str(json_file)]})
                     time.sleep(0.3)
@@ -507,7 +507,7 @@ def main():
 
                 # 12. Built single-service routes, headers & /docs
                 def chk_routes_headers():
-                    for path, expected_sub in [("/health", '"status":"ok"'), ("/docs", "Swagger UI"), ("/projects/demo-spa", "BriefReady")]:
+                    for path, expected_sub in [("/health", '"status":"ok"'), ("/docs", "Swagger UI"), ("/projects/demo-spa", "UNFOG")]:
                         with urlopen(f"http://127.0.0.1:8017{path}", timeout=3) as r:
                             assert r.status == 200
                             hdrs = {k.lower(): v for k, v in r.headers.items()}

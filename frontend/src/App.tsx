@@ -1705,7 +1705,7 @@ export default function App() {
       diffRows,
       verA && verB ? `${verA.label} -> ${verB.label}` : "",
       {
-        projectTitle: activeProj?.name || "BriefReady Project",
+        projectTitle: activeProj?.name || "UNFOG Project",
         scopeChanges,
       }
     );
@@ -1945,7 +1945,7 @@ export default function App() {
         <div className="brand-cluster">
           <h1 className="brand-title">
             <ShieldCheck size={20} color="var(--brand)" aria-hidden="true" />
-            <span>BriefReady</span>
+            <span>UNFOG</span>
           </h1>
           <Button
             variant={viewMode === "dashboard" ? "primary" : "secondary"}
@@ -4081,7 +4081,7 @@ export default function App() {
         {/* Print-only Sheet */}
         {currentSnapshot && (
           <section className="print-only-sheet" aria-label="Printable brief summary">
-            <h1>BriefReady — Draft Project Brief</h1>
+            <h1>UNFOG — Draft Project Brief</h1>
             <p>
               Project Readiness: {currentSnapshot.readiness.score}/100 ({currentSnapshot.readiness.grade_label})
             </p>
@@ -4167,7 +4167,7 @@ export default function App() {
       {/* First-Run 3-Step Keyboard-Accessible Tour */}
       <Dialog
         open={tourOpen}
-        title={`Welcome to BriefReady (${tourStep + 1} of 3)`}
+        title={`Welcome to UNFOG (${tourStep + 1} of 3)`}
         onClose={dismissTour}
       >
         {tourStep === 0 && (
@@ -4263,7 +4263,7 @@ export default function App() {
       />
 
       <footer className="app-footer no-print">
-        <span>BriefReady · Every point is checked against your client&apos;s words</span>
+        <span>UNFOG · Every point is checked against your client&apos;s words</span>
         <span>
           Saved in this browser only. Not synced across devices and can be cleared by your browser.
           Export a backup regularly.

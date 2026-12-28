@@ -394,7 +394,7 @@ def _apply_reply_diff(
 
 
 def analyze_request(payload: AnalyzeRequest) -> AnalyzeResponse:
-    """Run the full 6-step BriefReady analysis pipeline."""
+    """Run the full 6-step UNFOG analysis pipeline."""
     started = time.monotonic()
     norm_request = normalize_text(payload.request_text)
     if not norm_request:
