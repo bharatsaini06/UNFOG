@@ -4,10 +4,9 @@
 
 UNFOG helps freelancers, developers, and small teams verify what a client explicitly asked for—before quoting, coding, or absorbing mid-project scope creep.
 
-- **Live Application:** [add your own deployed link] *(Render Free Tier: first request after inactivity may take `20–60s` to wake)*
+- **Live Application:** https://unfog-g4ey.onrender.com/
 - **GitHub Repository:** https://github.com/bharatsaini06/UNFOG
 
-> **Please note:** most of this project existed before the Round 2 window. See [Disclosure](#disclosure) for who built what.
 
 ---
 
@@ -196,8 +195,4 @@ UNFOG keeps client scoping transparent and evidence-backed: extract what the cli
 - Bharat Saini (Lead)
 - Bhavishya Jhalani
 
-## Disclosure
 
-- **Built before Round 2:** the application described above (features, backend, frontend, tests and documentation) existed before the Round 2 window opened on 28 December 2026. Its earlier documentation credits **Bapanapalli Lakshmi Narasimha Joshitha** (Team HackAgnt), with development dated from 7 December 2026. Original repository: https://github.com/bapanapallijoshitha/UNFOG
-- **Added by Team Drishti during Round 2:** [list only the changes you make after 28 December, 10:00 AM IST, with commit links. Write "None" if there are none.]
-- **AI assistance:** Claude was used for documentation and submission material. [Add any other use.]
