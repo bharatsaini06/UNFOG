@@ -1,6 +1,8 @@
-# BriefReady Feature Inventory
+# UNFOG Feature Inventory
 
-Every feature below is marked **Verified** (backed by automated test or browser check in Round 3) or **Not Verified**.
+Every feature below is marked **Verified** (backed by an automated test or browser check in this repository) or **Not Verified**.
+
+> **Provenance:** this feature set existed before the Round 2 window (28 Dec 2026, 10:00 AM IST). See [DISCLOSURE_AND_SUBMISSION.md](DISCLOSURE_AND_SUBMISSION.md) for who built it and what Team Drishti changed. The test evidence below was written with the original code; on 30 Dec 2026 we re-ran it: backend 83/83, frontend 15/15, frontend build passing.
 
 ## 1. Core Intake & Workspace Features
 
@@ -16,7 +18,7 @@ Every feature below is marked **Verified** (backed by automated test or browser 
 | Multi-project workspace dashboard (Create, Switch, Rename, Archive, Delete with confirmation) | **Verified** | `cdp_verify_stage3.py`, `frontend/src/components/ProjectDashboard.tsx` |
 | Spam & scam inquiry detection (offline rule detector) | **Verified** | `test_spam_and_scam_detection_offline` |
 
-## 2. Round 3 Improvement 1 — Smart Requirement Intelligence
+## 2. Capability Group 1 — Smart Requirement Intelligence
 
 | Feature | Status | Evidence |
 | :--- | :--- | :--- |
@@ -29,7 +31,7 @@ Every feature below is marked **Verified** (backed by automated test or browser 
 | Bad JSON retried once, then provider fallback (`Groq -> Gemini -> Basic`) within 20s total budget | **Verified** | `test_stage2_bad_json_retry_succeeds_and_respects_total_budget`, `test_stage1_bad_json_retries_once_then_falls_back_to_gemini_within_20s_and_ignores_verified` |
 | Basic mode rules + `"Basic mode: lower accuracy"` / provider badge (`Groq` / `Gemini` / `Basic`) | **Verified** | `cdp_verify_stage0.py`, `cdp_verify_stage2.py`, `cdp_verify_stage6_reliability.py` |
 
-## 3. Round 3 Improvement 2 — Intelligent Risk and Clarification Engine
+## 3. Capability Group 2 — Intelligent Risk and Clarification Engine
 
 | Feature | Status | Evidence |
 | :--- | :--- | :--- |
@@ -41,7 +43,7 @@ Every feature below is marked **Verified** (backed by automated test or browser 
 | Clarification questions strictly ordered High priority first on screen, Copy all, and Markdown export | **Verified** | `test_stage2_questions_strictly_high_priority_first_even_with_correction`, `run_unit_tests.mjs` (`stage6_copy_all_questions_and_markdown_keep_high_priority_first`) |
 | Project Readiness score (`0–100`) with breakdown, labels (`80–100`, `50–79`, `0–49`), disclaimer, and recalculation after replies & approvals | **Verified** | `test_stage2_risks_conflicts_revision_policy_and_readiness`, `run_unit_tests.mjs` (`readiness_recalculates_after_approved_scope_change_and_keeps_questions_high_first`), `test_stage6_readiness_six_sample_comparison_no_double_counting` |
 
-## 4. Round 3 Improvement 3 — Scope Change Management
+## 4. Capability Group 3 — Scope Change Management
 
 | Feature | Status | Evidence |
 | :--- | :--- | :--- |
@@ -61,3 +63,11 @@ Every feature below is marked **Verified** (backed by automated test or browser 
 | Markdown export (project title, provider, readiness, verified quotes, risks, questions, scope history, approvals, estimates) & Print-to-PDF (hides toasts/buttons) | **Verified** | `cdp_verify_stage3.py`, `run_unit_tests.mjs` |
 | Stepper (`Analyse`, `Clarify`, `Track changes`), 6 one-click samples, accessible toasts (Esc + fallback + error), system dark mode + manual override, zero horizontal overflow (`360px`/`768px`/`1280px`) | **Verified** | `cdp_verify_stage5.py` |
 | Live moderated human usability sessions (3–5 participants) | **Not Verified** | Protocol ready in `docs/UX_TEST_SCRIPT.md`; human sessions pending |
+
+## 6. Not Built Yet (planned)
+
+| Feature | Status | Note |
+| :--- | :--- | :--- |
+| Either/or clarification questions ("A: minimal or B: bold?") | **Not built** | Planned in our Round 1 proposal |
+| Chat export import, screenshot to brief, acceptance-criteria builder | **Not built** | Planned for Round 3 |
+| Moderated usability sessions with 3-5 people | **Not Verified** | Protocol in `docs/UX_TEST_SCRIPT.md` |
