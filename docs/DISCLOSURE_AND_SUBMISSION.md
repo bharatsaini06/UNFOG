@@ -9,7 +9,6 @@
 - Frontend unit suite (`tests/frontend/run_unit_tests.mjs`): 15/15 passed.
 - Frontend build (`npm run build --prefix frontend`): passed.
 - The Playwright smoke script (`scripts/pw_smoke.mjs`) fails in CI. It was written for earlier button names and has not been updated.
-- Manual testing of the deployed app: [list what you actually tried and the results].
 - Moderated usability sessions with 3-5 people: not done yet.
 
 ## 2. AI Assistance
@@ -20,7 +19,7 @@
 
 React, TypeScript, Vite, FastAPI, Pydantic, Uvicorn, httpx, google-genai, lucide-react, pytest, Docker and Render, all under their open-source or free-tier licences.
 
-## 6. Team Contributions
+## 4. Team Contributions
 
 ### Bharat Saini (Team Lead)
 - Deployed the app on Render, set up environment variables and health checks, and handled deployment errors.
@@ -33,7 +32,7 @@ React, TypeScript, Vite, FastAPI, Pydantic, Uvicorn, httpx, google-genai, lucide
 - Testing
 
 
-## 7. Known Limitations
+## 5. Known Limitations
 
 - No accounts or server database. Data stays in the browser.
 - Rules work best in English. Mixed-language support is limited.
