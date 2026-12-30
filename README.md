@@ -1,198 +1,148 @@
 # UNFOG
 
-**Turn unstructured client messages into evidence-backed project briefs. Surface risks, prioritise clarification questions, and control scope changes before and during delivery.**
+**Turn a vague client request into an evidence-backed project brief: what is confirmed, what is unclear, what is missing, and what to ask the client.**
 
-UNFOG helps freelancers, developers, and small teams verify what a client explicitly asked for—before quoting, coding, or absorbing mid-project scope creep.
+**Team Drishti** (HackTheFuture Hackathon, Round 2: The Build): Bharat Saini (Lead), Bhavishya Jhalani
 
-- **Live Application:** https://unfog-g4ey.onrender.com/
-- **GitHub Repository:** https://github.com/bharatsaini06/UNFOG
+- **Live app:** https://unfog-g4ey.onrender.com/ (free hosting: the first load after idle can take up to 60 seconds)
+- **Repository:** https://github.com/bharatsaini06/UNFOG
+
+---
+
+## The problem
+
+Freelancers and small teams get requests like *"Build a modern website quickly"*. Pages, features, content, deadline and the definition of done are left out. Guessing them leads to rework, unpaid hours and disputes.
+
+## What UNFOG does
+
+You paste a client message (and up to three follow-up replies). UNFOG:
+
+1. Extracts the requirements the client actually stated.
+2. Labels each point **Confirmed**, **Unclear**, **Missing** or **Assumption**.
+3. Marks a point Confirmed only if code finds its exact quote in the client's text. The AI's own claim is never trusted.
+4. Builds an editable brief and checklist. Anything unresolved stays **To be confirmed**.
+5. Lists clarification questions, high priority first, ready to copy and send.
+6. Compares later client replies with the approved brief. Every change waits for your **Approve** or **Reject**.
+
+## Try it in one minute
+
+1. Open https://unfog-g4ey.onrender.com/ (or `http://localhost:5173` when running locally).
+2. Click a sample such as **Missing budget**, **Vague requirements** or **Scope-creep reply**.
+3. In **Review**, click any item to see its verified quote highlighted in the original text.
+4. In **Questions**, copy the high-priority questions.
+5. In **Brief**, edit a field, then lock the brief as approved.
+6. In **Scope**, paste a later message such as *"Also add a blog"*, then approve one change and reject another.
+
+No account or API key is needed to try it.
+
+---
+
+## Three improvements we are building next (Round 3)
+
+These are the improvements named in our Round 2 project document. They are **planned and not built yet**.
+
+| # | Improvement | What it will do |
+|---|---|---|
+| 1 | **Chat export import** | Upload an exported WhatsApp chat, pick messages, and see what changed between messages, with the quote for each point |
+| 2 | **Screenshot to brief** | Upload a chat screenshot, correct the extracted text, and get the same quote-verified brief |
+| 3 | **Acceptance criteria builder** | Turn each confirmed deliverable into a "done when..." check, with unconfirmed criteria sent to the client as questions |
 
 
 ---
 
-## Why UNFOG
+## Key capabilities in the application today
 
-Client requests often arrive as messy emails or chat messages that leave out pages, deadlines, budgets, asset ownership, or revision limits—then introduce informal changes later. Treating guesses or unverified AI summaries as agreed scope causes unpaid rework and timeline disputes.
+**Requirement intelligence**
+- Extracts deliverables, pages, features, stack, style references, deadlines, budget, content owner, revisions, integrations and definition of done.
+- Strict quote verification in Python (`backend/app/quote_verifier.py`): model-supplied `verified` flags are ignored, and fuzzy matches can never become Confirmed.
+- Honest normalisation: a bare `50k` leaves the currency unspecified, and "next Friday" shows `date not resolved`.
 
-UNFOG inspects client messages and up to three follow-up replies, separates fact from guesswork, highlights risks, and keeps every post-baseline change behind explicit user approval.
+**Risk and clarification**
+- Detects missing budget or deadline, vague wording, conflicting statements and unclear revision limits.
+- Questions are sorted High priority first on screen, in **Copy all** and in Markdown export. A readiness score (0-100) is shown as a guide, not a guarantee.
 
----
+**Scope change management**
+- Compare modes: *Adds to the original* or *Replaces the full scope*.
+- Changes are classed Added, Modified, Removed, Unchanged or Unclear. Only Approved changes update the brief. A change history is kept, and impact notes are labelled `estimate`.
 
-## Key Capabilities
+Full list with test evidence: [docs/FEATURES.md](docs/FEATURES.md).
 
-### 1. Smart Requirement Intelligence
-
-Extracts deliverables, pages, features, stack, visual references, deadlines, budgets, content ownership, revisions, integrations, and definition of done, then verifies every claim in Python (`backend/app/quote_verifier.py`):
-
-- **Four Evidence Statuses:**
-  - **Confirmed:** Backed by an exact, code-verified verbatim quote in the client's text.
-  - **Unclear:** Vague, hedged, or negated wording (`"modern"`, `"ASAP"`, `"maybe a blog"`) needing clarification.
-  - **Missing:** Expected fields not stated by the client — shown as **To be confirmed**, never guessed.
-  - **Assumption:** AI-extracted claims whose quote could not be verified (`quote not verified`) — withheld from the confirmed Brief and DOM highlights.
-- **Strict Verification:** Model-supplied `verified` flags are ignored. Bounded fuzzy fallback requires identical digits, currency tokens, and date units and can never mark an item `Confirmed` (downgraded to `Unclear`).
-- **Honest Normalisation:** Bare numbers (`50k`) leave currency unspecified, unanchored relative dates (`"next Friday"`) display `"date not resolved"`, and stable requirement IDs (`REQ-001`…) persist across edits and replies.
-
-### 2. Intelligent Risk and Clarification Engine
-
-- **Risk & Conflict Detection:** Surfaces missing budgets/deadlines/deliverables, vague quality wording, side-by-side conflicts (`Statement A` vs `Statement B` stacking on mobile), and a **4-state revision policy** (`explicit_cap`, `unlimited`, `ambiguous`, `not_mentioned`).
-- **Priority Triage:** Critical and High risks stay expanded; Medium and Low risks start collapsed behind accessible `aria-expanded` toggles with distinct non-critical styling for Low risks.
-- **High-First Questions & Readiness:** Generates one-line *"Why it matters"* notes and ready-to-send questions sorted High priority first across screen, **Copy all**, and Markdown export, alongside a **Project Readiness** (`0–100`) score with tier labels (`80–100`, `50–79`, `0–49`) and the disclaimer *"Decision-support indicator, not a guarantee that a project is safe to accept."*
-
-### 3. Scope Change Management
-
-Compares follow-up replies against the locked baseline (or active brief) via `/api/v1/scope-check` and `/api/scope-check`:
-
-- **Two Comparison Modes:**
-  - **Adds to the original (`incremental`, default):** Evaluates new asks while keeping unmentioned baseline items `Unchanged` unless explicitly removed.
-  - **Replaces the full scope (`replace`):** Treats the message as a full replacement and flags omitted baseline items as `Removed` (`needs your review`).
-- **Five Change Classifications:** **Added**, **Modified** (old struck through, new highlighted), **Removed** (with original baseline evidence), **Unchanged**, and **Unclear change**.
-- **Actionable Approval Workflow:** Only actionable changes (`Added`, `Modified`, `Removed`, `Unclear change`) start with **Pending** status and support individual **Pending**, **Approved**, and **Rejected** decisions (plus **Copy approval request**). **Unchanged** confirmations are logged in history without requiring approval.
-- **Controlled Brief Updates:** Only **Approved** changes update the working Brief and recalculate Readiness; **Pending** and **Rejected** items stay excluded in **Complete Change History** alongside timestamps, quotes, and impact notes labelled **`estimate`**.
-
----
-
-## Try UNFOG in 1 Minute
-
-1. Open the app (`[add your own deployed link]` or `http://localhost:5173`).
-2. Click a sample button such as **Missing budget** or **Contradictory requirements**.
-3. Inspect **Review** cards (`Confirmed`, `Unclear`, `Missing`, `Assumption`) and click any item to highlight its verified quote.
-4. Check **Risk** (High expanded, Medium/Low collapsed) and copy High-priority questions from **Questions**.
-5. Lock a baseline in **Brief**, then click **Scope-creep reply** (or paste a reply in **Scope**).
-6. Mark one change **Approved** and another **Rejected**, then check **Brief**, **Complete Change History**, or reload to confirm `localStorage` persistence.
-
-*No account, sign-up, or API key is required.*
-
----
-
-## Architecture & AI Fallback
+## How it works
 
 ```text
-Browser (React 19 + TypeScript + Vite 6)
-  - App.tsx, WorkspacePanels.tsx, ProjectDashboard.tsx, storage.ts
-  - Local persistence only (localStorage + Schema-v1 JSON export/import; no server DB)
-          |  Same-origin JSON (/health, /api/analyze, /api/recompute, /api/v1/scope-check)
-          v
-FastAPI Backend (backend/app/main.py)
-  - Security headers (CSP, X-Frame-Options, nosniff, Referrer-Policy) & 60/min IP rate limit
-  - normalizer.py + preprocessor.py + rule_engine.py + lexicon.py  (Basic mode rules)
-  - llm_adapter.py (PII masking, Groq -> Gemini -> Basic, 20s budget, 1 bad-JSON retry)
-  - quote_verifier.py + conflict_detector.py + intelligence.py + scope_checker.py
+Browser (React 19 + TypeScript + Vite)  ->  FastAPI backend
+   localStorage only, no database           mask emails and phones
+                                            Groq -> Gemini -> keyword rules (20 s budget)
+                                            Python quote verification
+                                            risk, conflict and scope checks
 ```
 
-| Layer | Stack |
+| Layer | Technology |
 |---|---|
-| Frontend | React 19, TypeScript, Vite 6, custom accessible UI components (`lucide-react`) |
-| Backend | Python 3.12+, FastAPI, Pydantic v2, Uvicorn |
-| AI Chain | **Groq** (`openai/gpt-oss-20b` via `httpx`, `10s` timeout) -> **Google Gemini** (`gemini-3.6-flash` / `gemini-3.8-flash` via `google-genai`, `12s` / `10s` floor) -> **Basic mode** within a **20s total budget** |
-| Fallback Mode | Without keys, after provider failures/timeouts, when `LLM_ENABLED=false`, or when **Do not send to AI** is checked, deterministic rules run locally and display **`Basic mode: lower accuracy`** |
-| Persistence | Browser `localStorage` + Schema-v1 JSON export/import (`5 MB` validation cap), Markdown, and Print-to-PDF (`@media print`) |
+| Frontend | React 19, TypeScript, Vite, lucide-react |
+| Backend | Python, FastAPI, Pydantic v2, Uvicorn |
+| AI | Groq (`openai/gpt-oss-20b`), Google Gemini as backup, rule-based **Basic mode** as last fallback |
+| Storage | Browser `localStorage`, JSON export/import, Markdown, print to PDF |
+| Hosting | Docker on Render |
 
----
+If an AI provider fails, times out or has no key, or if **Do not send to AI** is ticked, UNFOG runs its keyword rules locally and shows "Basic mode: lower accuracy".
 
-## Run Locally
+## Privacy and safety
 
-**Prerequisites:** Python 3.12+ (tested locally on 3.14.6), Node.js 20+ and npm, plus Google Chrome/Chromium (`CHROME_PATH`) only if running browser CDP scripts.
+- Projects stay in your browser. There is no login and no server database.
+- Emails and phone numbers are masked before any AI call. Names and other text are not masked.
+- Client text is not echoed in error responses or logs.
+- A human approves every change to the brief.
 
-1. **Clone and create a virtual environment:**
-   ```bash
-   git clone https://github.com/bharatsaini06/UNFOG.git
-   cd UNFOG
-   python -m venv backend/.venv
-   ```
+## Run locally
 
-2. **Install dependencies:**
-   - **Windows (PowerShell):**
-     ```powershell
-     backend\.venv\Scripts\python.exe -m pip install -r backend\requirements.txt
-     ```
-   - **macOS / Linux:**
-     ```bash
-     backend/.venv/bin/python -m pip install -r backend/requirements.txt
-     ```
-   - **Frontend (all platforms):**
-     ```bash
-     npm ci --prefix frontend
-     ```
+Requires Python 3.12+ and Node.js 20+.
 
-3. **Optional AI configuration (`backend/.env.example`):**
-   Copy `backend/.env.example` to `backend/.env` if enabling external AI (never commit `.env`; omitted keys default cleanly to Basic mode):
+```bash
+git clone https://github.com/bharatsaini06/UNFOG.git
+cd UNFOG
+python -m venv backend/.venv
+backend/.venv/bin/python -m pip install -r backend/requirements.txt   # Windows: backend\.venv\Scripts\python.exe
+npm ci --prefix frontend
+backend/.venv/bin/python dev.py                                        # Windows: backend\.venv\Scripts\python.exe dev.py
+```
 
-   | Variable | Purpose | Default / Example |
-   |---|---|---|
-   | `GROQ_API_KEY` | Primary AI key | Optional; omitted skips Groq |
-   | `GROQ_MODEL` | Groq model ID | `openai/gpt-oss-20b` |
-   | `GEMINI_API_KEY` | Secondary fallback key | Optional; omitted skips Gemini |
-   | `GEMINI_MODEL` | Primary Gemini model | `gemini-3.6-flash` |
-   | `GEMINI_FALLBACK_MODEL` | Secondary Gemini model | `gemini-3.8-flash` |
-   | `LLM_ENABLED` | Global AI toggle | `true` (`false` forces Basic mode) |
-   | `TRUST_PROXY` | Use `X-Forwarded-For` | `false` locally / `true` in `render.yaml` |
-   | `ALLOWED_ORIGINS` | CORS origin allowlist | `http://localhost:5173,http://127.0.0.1:5173` |
+Open `http://localhost:5173`. For AI mode, copy `backend/.env.example` to `backend/.env` and add `GROQ_API_KEY` (and optionally `GEMINI_API_KEY`). Never commit `.env`. Without keys the app runs in Basic mode.
 
-4. **Run the dev servers (`http://localhost:5173` & `:8000`):**
-   - **Windows:** `backend\.venv\Scripts\python.exe dev.py`
-   - **macOS / Linux:** `backend/.venv/bin/python dev.py`
+## Deployment
 
----
+Single Docker web service on Render (`Dockerfile`, `render.yaml`). Set `GROQ_API_KEY`, `GEMINI_API_KEY` (optional), `TRUST_PROXY=true` and `ALLOWED_ORIGINS` as environment variables. Health check path: `/health`.
 
-## Testing & Verification
+## Testing
 
-These results come from the original project's reports. Our team has not re-run them.
+| Check | Result |
+|---|---|
+| Backend tests (`pytest backend/tests`) | 83 / 83 passed, re-run 30 Dec 2026 |
+| Frontend unit tests (`node tests/frontend/run_unit_tests.mjs`) | 15 / 15 passed, re-run 30 Dec 2026 |
+| Frontend build (`npm run build --prefix frontend`) | Passed |
+| Browser (CDP) scripts and 64-request benchmark | Reported by the original author (98.9% on a synthetic set); we have not re-run them |
+| Playwright smoke script in CI | **Failing.** It was written for earlier button names and has not been updated |
+| Moderated sessions with 3-5 users | Not done yet |
 
-Metrics below match the committed verification report in [docs/TEST_RESULTS.md](docs/TEST_RESULTS.md) (implementation revision `f86feda`):
+Benchmark accuracy is measured on a synthetic set that the rules were developed against. It does not measure real-world accuracy.
 
-| Suite | Verified Outcome | Command |
-|---|---|---|
-| Backend automated suite (Pytest, offline + mocked AI + multilingual) | **79 / 79 passed** | `backend/.venv/Scripts/python.exe -m pytest backend/tests -v` |
-| Frontend unit suite (storage, import/export, approvals, scope diff, Markdown) | **14 / 14 passed** | `node tests/frontend/run_unit_tests.mjs` |
-| TypeScript check & Vite build | **PASS** | `npm run build --prefix frontend` |
-| Headless Chrome CDP browser automation (`stage0`, `stage1`, `stage2`, `stage3`, `stage5`, `stage6_reliability`) | **6 / 6 scripts passed** (Stage 6 includes **12 / 12** reliability assertions) | `backend/.venv/Scripts/python.exe tests/browser/cdp_verify_stage*.py` |
-| Deterministic 64-request benchmark (Basic mode) | **185/187 (98.9%)** accuracy (`requests_30.json`), **118/120 (98.3%)** combined vague/missing recall, **0** untraceable items | `backend/.venv/Scripts/python.exe scripts/benchmark.py` (writes to stdout; optional `--output <path>`) |
+## Known limitations
 
-GitHub Actions CI ([.github/workflows/ci.yml](.github/workflows/ci.yml)) runs `pytest`, `node tests/frontend/run_unit_tests.mjs`, `npm run build --prefix frontend`, and Playwright smoke (`scripts/pw_smoke.mjs`) on pushes and pull requests.
-
----
-
-## Deployment on Render
-
-UNFOG deploys as a single Docker Web Service via [Dockerfile](Dockerfile) and [render.yaml](render.yaml):
-1. Stage 1 (`node:22-slim`) builds `frontend/dist` (`VITE_API_BASE_URL=""` for same-origin API calls).
-2. Stage 2 (`python:3.12-slim`) installs `backend/requirements.txt`, copies `backend/app` and `frontend/dist` into `/app/backend/static` (`FRONTEND_DIST_DIR=/app/backend/static`), and starts `uvicorn app.main:app --app-dir /app/backend --host 0.0.0.0 --port ${PORT:-8000} --proxy-headers`.
-3. Configure `GROQ_API_KEY`, `GEMINI_API_KEY`, and `ALLOWED_ORIGINS` as Render secret env vars (`sync: false`) and use `/health` for health checks (`15,000`/`10,000` char limits, `65s` frontend timeout, `60 req/min` IP rate limit).
-
----
-
-## Privacy & Limitations
-
-- **Browser-only storage:** All projects, baselines, replies, and approval histories live solely in browser `localStorage` (`"storage": "none"` on `/health`)—there is no server database, user login, cloud sync, or server-side encryption at rest. Use **Export all projects (JSON)** on the Dashboard (or **Export JSON backup** in **Privacy & Data**) for backups.
-- **PII redaction:** Email addresses and phone numbers are masked (`redact_pii_for_llm`) before external AI calls; client text is never echoed in `422`/`500` errors or logs, and **Do not send to AI** keeps requests out of external AI providers.
-- **Heuristic impacts:** Scope-change cost, deliverable, and timeline impact notes are approximate and labelled **`estimate`**.
-- **Language, date & currency honesty:** Rules target English; mixed English + Telugu/Hindi (romanised & native script) is tested on sample fixtures without silent translation, while unanchored relative dates (`"next Friday"`) and bare figures (`"50k"`) remain unresolved rather than guessed.
-- **Moderated human testing:** Automated accessibility and CDP suites pass; moderated sessions with 3–5 human participants ([docs/UX_TEST_SCRIPT.md](docs/UX_TEST_SCRIPT.md)) remain pending.
-
----
+- Rules work best in English. Mixed-language input is tested only on small samples.
+- Scope-change cost and time notes are rough estimates.
+- No accounts, sync or file or image input yet.
+- A real quote can still be misread, so review every item.
 
 ## Documentation
 
-- [docs/FEATURES.md](docs/FEATURES.md) — Verified feature inventory
-- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — System design, security controls, and storage model
-- [docs/TEST_RESULTS.md](docs/TEST_RESULTS.md) — Test matrix, 6-sample Readiness comparison, and benchmark metrics
-- [docs/ROADMAP.md](docs/ROADMAP.md) — Future phases and deliberately deferred items
-- [docs/DISCLOSURE_AND_SUBMISSION.md](docs/DISCLOSURE_AND_SUBMISSION.md) — Timeline honesty, Round 2-to-3 fixes, demo script, and checklist
-- [docs/UX_TEST_SCRIPT.md](docs/UX_TEST_SCRIPT.md) — Usability testing protocol
+- [docs/FEATURES.md](docs/FEATURES.md): feature inventory and evidence
+- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): design and security controls
+- [docs/DISCLOSURE_AND_SUBMISSION.md](docs/DISCLOSURE_AND_SUBMISSION.md): full disclosure and submission notes
+- [docs/UX_TEST_SCRIPT.md](docs/UX_TEST_SCRIPT.md): usability test protocol
+
+## Team and contributions
+
+**Bharat Saini (Lead):** backend , testing , deploy , AI
+**Bhavishya Jhalani:** research, frontend review and testing.
 
 ---
-
-## Goal
-
-UNFOG keeps client scoping transparent and evidence-backed: extract what the client actually said, clarify gaps early, and require explicit user approval before any scope change updates the working brief.
-
-**Analyse requirements. Clarify expectations. Control scope.**
-
----
-
-## Team Drishti (HackTheFuture Hackathon)
-
-- Bharat Saini (Lead)
-- Bhavishya Jhalani
-
-
