@@ -1,8 +1,4 @@
-# UNFOG Feature Inventory
-
-Every feature below is marked **Verified** (backed by an automated test or browser check in this repository) or **Not Verified**.
-
-> **Provenance:** this feature set existed before the Round 2 window (28 Dec 2026, 10:00 AM IST). See [DISCLOSURE_AND_SUBMISSION.md](DISCLOSURE_AND_SUBMISSION.md) for who built it and what Team Drishti changed. The test evidence below was written with the original code; on 30 Dec 2026 we re-ran it: backend 83/83, frontend 15/15, frontend build passing.
+# UNFOG Feature 
 
 ## 1. Core Intake & Workspace Features
 
@@ -63,11 +59,3 @@ Every feature below is marked **Verified** (backed by an automated test or brows
 | Markdown export (project title, provider, readiness, verified quotes, risks, questions, scope history, approvals, estimates) & Print-to-PDF (hides toasts/buttons) | **Verified** | `cdp_verify_stage3.py`, `run_unit_tests.mjs` |
 | Stepper (`Analyse`, `Clarify`, `Track changes`), 6 one-click samples, accessible toasts (Esc + fallback + error), system dark mode + manual override, zero horizontal overflow (`360px`/`768px`/`1280px`) | **Verified** | `cdp_verify_stage5.py` |
 | Live moderated human usability sessions (3–5 participants) | **Not Verified** | Protocol ready in `docs/UX_TEST_SCRIPT.md`; human sessions pending |
-
-## 6. Not Built Yet (planned)
-
-| Feature | Status | Note |
-| :--- | :--- | :--- |
-| Either/or clarification questions ("A: minimal or B: bold?") | **Not built** | Planned in our Round 1 proposal |
-| Chat export import, screenshot to brief, acceptance-criteria builder | **Not built** | Planned for Round 3 |
-| Moderated usability sessions with 3-5 people | **Not Verified** | Protocol in `docs/UX_TEST_SCRIPT.md` |
