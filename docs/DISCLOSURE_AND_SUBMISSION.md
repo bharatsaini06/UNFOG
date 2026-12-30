@@ -35,7 +35,6 @@ React, TypeScript, Vite, FastAPI, Pydantic, Uvicorn, httpx, google-genai, lucide
 
 ## 7. Known Limitations
 
-- Most of the application predates the Round 2 window and was written by someone else.
 - No accounts or server database. Data stays in the browser.
 - Rules work best in English. Mixed-language support is limited.
 - Free hosting on Render sleeps when idle, so the first load can take up to 60 seconds.
